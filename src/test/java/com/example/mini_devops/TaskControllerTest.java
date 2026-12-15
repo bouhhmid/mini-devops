@@ -24,7 +24,7 @@ class TaskControllerTest {
         mvc.perform(post("/tasks")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{}"))
-           .andExpect(status().isOK());
+           .andExpect(status().isBadRequest());
     }
 
     @Test
