@@ -26,4 +26,12 @@ public class TaskController {
         tasks.add(task);
         return ResponseEntity.status(HttpStatus.CREATED).body(task);
     }
+    @GetMapping("/{id}")
+public ResponseEntity<Map<String, Object>> getById(@PathVariable int id) {
+    return tasks.stream()
+            .filter(t -> t.get("id").equals(id))
+            .findFirst()
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+}
 }

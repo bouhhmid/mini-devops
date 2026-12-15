@@ -34,4 +34,17 @@ class TaskControllerTest {
                 .content("{\"title\":\"apprendre k8s\"}"))
            .andExpect(status().isCreated());
     }
+    @Test
+void tacheInexistanteRenvoie404() throws Exception {
+    mvc.perform(get("/tasks/999")).andExpect(status().isNotFound());
+}
+
+@Test
+void tacheExistanteRenvoie200() throws Exception {
+    mvc.perform(post("/tasks")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{\"title\":\"test\"}"))
+       .andExpect(status().isCreated());
+    mvc.perform(get("/tasks/1")).andExpect(status().isOk());
+}
 }
